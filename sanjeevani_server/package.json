@@ -5,6 +5,7 @@
   "scripts": {
     "start": "node server.js",
     "start:dev": "node dev_start.js",
+    "start:backend": "node backend/server.js",
     "worker:consumer": "node workers/consumer.js",
     "test": "jest --runInBand"
   },
@@ -22,7 +23,9 @@
     "mongoose": "^7.6.1",
     "kafkajs": "^2.2.4",
     "winston": "^3.9.0",
-    "dotenv": "^16.3.1"
+    "dotenv": "^16.3.1",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0"
   },
   "devDependencies": {
     "jest": "^29.7.0",
