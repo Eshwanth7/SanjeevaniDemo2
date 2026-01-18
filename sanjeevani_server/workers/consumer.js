@@ -35,12 +35,25 @@ const run = async () => {
         logger.info('Consumed message from %s: %o', topic, payload);
 
         if (topic === 'blood-requests') {
-          await db.BloodRequest.create(payload);
+          if (payload._id) {
+            await db.BloodRequest.updateOne({ _id: payload._id }, { $setOnInsert: payload }, { upsert: true });
+          } else {
+            await db.BloodRequest.create(payload);
+          }
         } else if (topic === 'bookings') {
-          await db.Booking.create(payload);
+          if (payload._id) {
+            await db.Booking.updateOne({ _id: payload._id }, { $setOnInsert: payload }, { upsert: true });
+          } else {
+            await db.Booking.create(payload);
+          }
         }
       } catch (err) {
-        logger.error('Error processing message: %s', err.message);
+        // Ignore duplicate key errors introduced by race conditions where producer wrote the same id
+        if (err && err.code === 11000) {
+          logger.warn('Duplicate message ignored: %s', err.message);
+        } else {
+          logger.error('Error processing message: %s', err.message);
+        }
       }
     }
   });
