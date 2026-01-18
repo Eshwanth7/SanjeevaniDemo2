@@ -4,11 +4,13 @@ import '../../models/cart_item.dart';
 class CartSheet extends StatelessWidget {
   final List<CartItem> cartItems;
   final VoidCallback onBookAppointment;
+  final ValueChanged<int>? onRemove;
 
   const CartSheet({
     super.key,
     required this.cartItems,
     required this.onBookAppointment,
+    this.onRemove,
   });
 
   @override
@@ -21,10 +23,29 @@ class CartSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const Text('Your Cart', style: TextStyle(fontSize: 18)),
-          ...cartItems.map((e) => ListTile(
-                title: Text(e.test.name),
-                trailing: Text('₹${e.test.price}'),
-              )),
+          ...cartItems.asMap().entries.map((entry) {
+            final index = entry.key;
+            final e = entry.value;
+            return ListTile(
+              title: Text(e.test.name),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('₹${e.test.price}'),
+                  const SizedBox(width: 8),
+                  IconButton(
+                    key: Key('cart-remove-$index'),
+                    icon: const Icon(Icons.delete),
+                    onPressed: () {
+                      if (onRemove != null) onRemove!(index);
+                      // close sheet after removal
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ],
+              ),
+            );
+          }),
           Text('Total: ₹$total'),
           ElevatedButton(
             onPressed: onBookAppointment,

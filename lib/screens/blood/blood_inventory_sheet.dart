@@ -48,9 +48,13 @@ class BloodInventorySheet extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
               onPressed: () async {
+                final bloodType = bloodBank.bloodInventory.keys.isNotEmpty
+                    ? bloodBank.bloodInventory.keys.first
+                    : 'O+';
+
                 final success = await ApiService.sendBloodRequest(
                   name: 'User',
-                  bloodType: 'O+',
+                  bloodType: bloodType,
                   units: 1,
                   contact: '9999999999',
                   purpose: 'Emergency',

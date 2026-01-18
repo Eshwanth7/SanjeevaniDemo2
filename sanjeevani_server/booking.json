@@ -1,0 +1,13 @@
+﻿{
+    "name":  "Automated Test",
+    "contact":  "999",
+    "total":  500,
+    "tests":  [
+                  {
+                      "price":  500,
+                      "name":  "CBC"
+                  }
+              ],
+    "appointmentDate":  "2026-01-02T20:41:23.1093443+05:30",
+    "centerName":  "City Diagnostics"
+}

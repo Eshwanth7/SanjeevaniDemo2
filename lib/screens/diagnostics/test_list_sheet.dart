@@ -22,7 +22,10 @@ class TestListSheet extends StatelessWidget {
             title: Text(test.name),
             subtitle: Text(test.description),
             trailing: ElevatedButton(
-              onPressed: () => onAddToCart(test),
+              onPressed: () {
+                onAddToCart(test);
+                Navigator.of(context).pop();
+              },
               child: const Text('Add'),
             ),
           ),

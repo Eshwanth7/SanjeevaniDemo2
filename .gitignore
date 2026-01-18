@@ -74,6 +74,13 @@ migrate_working_dir/
 .pub/
 /build/
 
+# Node modules (ignore in all subfolders)
+**/node_modules/
+
+# Backend env
+backend/.env
+sanjeevani_server/.env
+
 # Symbolication related
 app.*.symbols
 

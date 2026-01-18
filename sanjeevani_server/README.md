@@ -24,5 +24,25 @@ Kafka integration:
 - Set `KAFKA_BROKERS` (comma-separated list of brokers) and `KAFKA_CLIENT_ID` if you want to publish events to Kafka.
 - Start consumer worker that will store incoming Kafka messages into MongoDB: `npm run worker:consumer`.
 
+Docker Compose (Local dev: Mongo + Kafka + app) 🔧
+
+1. Copy or create `.env` from `.env.example` and adjust values if needed. The compose file will set sensible defaults for local development.
+
+2. Start everything:
+
+   ```bash
+   docker compose up --build
+   ```
+
+3. Services:
+   - MongoDB: `mongodb://localhost:27017` (DB: `sanjeevani`)
+   - Kafka broker: `localhost:9092` (topics: `blood-requests`, `bookings`)
+   - Backend API: http://localhost:3000 (health: `/health`)
+
+4. Stop:
+   ```bash
+   docker compose down
+   ```
+
 Logging:
 - Use `LOG_LEVEL` env var to control logging verbosity (default: info).
